@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FR_THEME_VERSION', '1.59.30' );
+define( 'FR_THEME_VERSION', '1.59.31' );
 
 // Site is live, but real checkout stays off until the business has a CUI and
 // NETOPIA/SmartBill/Colete Online are configured with real credentials.

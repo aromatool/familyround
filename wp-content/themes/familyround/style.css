@@ -4665,9 +4665,15 @@ a.fr-hero-buy {
 	align-items: start;
 	gap: 0 clamp(28px, 4vw, 62px);
 }
-.fr-purchase--checkout form.checkout > #customer_details { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
-.fr-purchase--checkout form.checkout > #order_review_heading { grid-column: 2; grid-row: 1; }
-.fr-purchase--checkout form.checkout > #order_review { grid-column: 2; grid-row: 2; min-width: 0; }
+.fr-purchase--checkout form.checkout > #customer_details { grid-column: 1; grid-row: 1 / span 3; min-width: 0; }
+/* Stripe's express-checkout button (Apple/Google Pay, Link) renders as an
+   extra, unnamed child of form.checkout — without a grid position it falls
+   into an implicit row after both named columns, landing below the whole
+   layout instead of next to the payment methods it belongs with. */
+.fr-purchase--checkout form.checkout > #wc-stripe-express-checkout-element,
+.fr-purchase--checkout form.checkout > #wc-stripe-express-checkout-button-separator { grid-column: 2; grid-row: 1; }
+.fr-purchase--checkout form.checkout > #order_review_heading { grid-column: 2; grid-row: 2; }
+.fr-purchase--checkout form.checkout > #order_review { grid-column: 2; grid-row: 3; min-width: 0; }
 .fr-purchase--checkout #customer_details .col-1,
 .fr-purchase--checkout #customer_details .col-2 { float: none; width: 100%; }
 .fr-purchase--checkout { background: #f6f2e9; }
