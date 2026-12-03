@@ -4669,7 +4669,12 @@ a.fr-hero-buy {
 /* Stripe's express-checkout button (Apple/Google Pay, Link) renders as an
    extra, unnamed child of form.checkout — without a grid position it falls
    into an implicit row after both named columns, landing below the whole
-   layout instead of next to the payment methods it belongs with. */
+   layout. Tried moving it inside #payment via JS to sit right next to "Plată
+   cu cardul" — Stripe destroys the live node the next time update_checkout
+   rebuilds that box (any address edit), wiping the buttons entirely. Keeping
+   it in its own stable row above the order summary is the only placement
+   that survives checkout updates; the margin below tightens the gap so it
+   still reads as one payment block with the order summary/payment card. */
 .fr-purchase--checkout form.checkout > #wc-stripe-express-checkout-element,
 .fr-purchase--checkout form.checkout > #wc-stripe-express-checkout-button-separator { grid-column: 2; grid-row: 1; }
 .fr-purchase--checkout form.checkout > #order_review_heading { grid-column: 2; grid-row: 2; }
