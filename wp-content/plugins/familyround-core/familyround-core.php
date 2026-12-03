@@ -57,13 +57,15 @@ add_action( 'plugins_loaded', function () {
 	FR_Email::init();
 	FR_Prelaunch::init();
 
-	// Bank transfer stands in for card at checkout until Netopia is live —
-	// once it's enabled with real credentials, drop bacs the same way the
-	// test gateway above drops itself. Card takes over, ramburs (cod) stays.
+	// Bank transfer stands in for card at checkout until a real card processor
+	// is live — once either Netopia or Stripe is enabled, drop bacs. Card
+	// takes over, ramburs (cod) stays.
 	add_filter( 'woocommerce_available_payment_gateways', function ( $gateways ) {
 		$netopia_settings = get_option( 'woocommerce_netopiapayments_settings' );
 		$netopia_enabled  = is_array( $netopia_settings ) && 'yes' === ( $netopia_settings['enabled'] ?? '' );
-		if ( $netopia_enabled ) {
+		$stripe_settings  = get_option( 'woocommerce_stripe_settings' );
+		$stripe_enabled   = is_array( $stripe_settings ) && 'yes' === ( $stripe_settings['enabled'] ?? '' );
+		if ( $netopia_enabled || $stripe_enabled ) {
 			unset( $gateways['bacs'] );
 		}
 		return $gateways;
