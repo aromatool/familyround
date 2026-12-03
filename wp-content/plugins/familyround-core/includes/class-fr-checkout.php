@@ -40,6 +40,13 @@ class FR_Checkout {
 		// ramburs paid to the courier — so its title/description must read
 		// right for whichever one the customer actually chose.
 		add_filter( 'woocommerce_gateway_title', array( __CLASS__, 'cod_title_for_context' ), 10, 2 );
+		// Stripe's UPE gateway shows the generic "Payment options" as its own
+		// title instead of something a Romanian customer recognizes. The
+		// plain gateway-title filter only covers the first server render —
+		// the plugin's own JS re-sets the label text on every checkout
+		// update using this other, Stripe-specific filter instead.
+		add_filter( 'woocommerce_gateway_title', array( __CLASS__, 'stripe_title' ), 10, 2 );
+		add_filter( 'wc_stripe_optimized_checkout_title', array( __CLASS__, 'stripe_optimized_checkout_title' ) );
 		add_filter( 'woocommerce_gateway_description', array( __CLASS__, 'cod_description_for_context' ), 10, 2 );
 		// Courier COD costs FamilyRound a real per-order fee the carrier
 		// charges for collecting cash — recovered as a flat line item rather
@@ -87,6 +94,17 @@ class FR_Checkout {
 			return $title;
 		}
 		return self::is_pickup_session() ? 'Plată la ridicare' : sprintf( 'Ramburs la curier (+%s lei)', number_format( self::COD_COURIER_FEE, 0 ) );
+	}
+
+	public static function stripe_title( $title, $gateway_id ) {
+		if ( 'stripe' !== $gateway_id || is_admin() ) {
+			return $title;
+		}
+		return 'Plată cu cardul';
+	}
+
+	public static function stripe_optimized_checkout_title() {
+		return 'Plată cu cardul';
 	}
 
 	public static function cod_description_for_context( $description, $gateway_id ) {
